@@ -5,450 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NERCCS 2027: Tenth Northeast Regional Conference on Complex Systems</title>
 
-    <!-- Page description and link-preview tags: search engines, Bluesky, X, LinkedIn, Slack and messaging apps read these when the link is shared -->
-    <meta name="description" content="April 21-23, 2027, the Roux Institute at Northeastern University, Portland, Maine, and online. The tenth edition of the Northeast Regional Conference on Complex Systems.">
+    <!-- Temporary coming-soon page, 3 December 2026. The full site is commit 787dbd0 in this
+         repository, and a copy sits outside it in the project folder. -->
+    <meta name="description" content="The tenth edition of the Northeast Regional Conference on Complex Systems. More details coming soon.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://css-usne.github.io/nerccs2027/">
     <meta property="og:title" content="NERCCS 2027: Tenth Northeast Regional Conference on Complex Systems">
-    <meta property="og:description" content="April 21-23, 2027, the Roux Institute at Northeastern University, Portland, Maine, and online. The tenth edition of the Northeast Regional Conference on Complex Systems.">
-    <!-- TODO Aviral: add social-preview.jpg, 1200x630, before the site is announced -->
-    <meta property="og:image" content="https://css-usne.github.io/nerccs2027/social-preview.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="NERCCS 2027, Portland, Maine">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta property="og:description" content="The tenth edition of the Northeast Regional Conference on Complex Systems. More details coming soon.">
     <link rel="stylesheet" href="styles.css">
 
-    <!-- NERCCS-only additions. styles.css is the shared chapter stylesheet and is kept
-         unchanged, so anything specific to this site lives here. -->
+    <!-- styles.css is the shared chapter stylesheet, kept unchanged. -->
     <style>
-        /* Conference topics as a reflowing grid of tiles rather than one long bullet list.
-           flex-basis sets the preferred column width; tiles drop to one per row on phones. */
-        .topic-grid {
-            list-style: none;
-            padding: 0;
-            margin: 24px 0;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .topic-grid li {
-            flex: 1 1 250px;
-            background-color: #faf7f7;
-            border-left: 3px solid var(--primary-red);
-            border-radius: 4px;
-            padding: 12px 16px;
-            font-size: 0.95em;
-            line-height: 1.4;
-        }
-
-        /* Band under the hero carrying the chapter and venue logos. High on the page, because
-           that is where a reader decides whether a conference is real. The two logos have very
-           different proportions (307x146 and 225x225), so they are sized by height, not width,
-           and the Roux square is given a slightly smaller height so the two look balanced. */
         .org-band {
-            background-color: #fff;
-            padding: 26px 20px;
-            border-bottom: 1px solid var(--border-color);
+            padding: 40px 20px;
+            background-color: #ffffff;
+            text-align: center;
         }
-        .org-band-items {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: flex-end;
-            gap: 20px 56px;
-        }
-        .org-band-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-        .org-band-item span {
+        .org-band span {
+            display: block;
+            margin-bottom: 10px;
             font-size: 0.78em;
             letter-spacing: 0.09em;
             text-transform: uppercase;
             color: #777;
         }
-        .org-band-item img { display: block; width: auto; }
-        .org-band-item img.logo-chapter { height: 58px; }
-        .org-band-item img.logo-venue   { height: 66px; }
-
-        /* Organizer headshots are square, face-centred crops. The shared stylesheet gives
-           .speaker-photo a fixed 240px height, so at card widths of 281 to 380px a square
-           image overflowed vertically and object-position: 50% 30% cut the chin off. A square
-           box displays them whole. Scoped to #organizers so the landscape venue photos keep
-           the original 240px treatment. */
-        /* Organizing committee: a role-grouped list, roles on the left, people on the right,
-           stacking to one column on a phone. */
-        .committee {
-            max-width: 740px;
-            margin: 26px auto 0;
-        }
-        .committee > div {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px 20px;
-            padding: 14px 0;
-            border-bottom: 1px solid var(--border-color);
-        }
-        .committee > div:last-child { border-bottom: none; }
-        .committee dt {
-            flex: 0 0 240px;
-            font-weight: 600;
-            color: var(--primary-red);
-        }
-        .committee dd {
-            flex: 1 1 300px;
-            margin: 0;
-            line-height: 1.7;
-        }
-
-        /* On a phone the section, the container and the white card each add 20 to 40px of
-           side padding, which left only 215px of content on a 375px screen. Trim the card's
-           own padding there so the text and the tiles get a usable width. */
-        @media (max-width: 480px) {
-            .cfa-content { padding: 28px 20px; }
+        .org-band img {
+            display: inline-block;
+            height: 58px;
+            width: auto;
         }
     </style>
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <span class="logo-text">NERCCS 2027</span>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#dates">Dates</a></li>
-                <li><a href="#speakers">Speakers</a></li>
-                <li><a href="#venue">Venue</a></li>
-                <li><a href="#organizers">Organizers</a></li>
-                <li><a href="#submissions" class="nav-cta">Submit</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <!-- ============ HERO ============ -->
-    <!-- The hero shows a photo behind the white text card. styles.css points at the satellite
-         site's logo, which does not exist here, so the background is set on the element.
-         roux-building.jpg is the Roux Institute facade at sunset. The Roux publishes this same
-         photograph on its own Breakthrough Maine event-series banner. Permission and a credit
-         line have been requested from rouxevents@northeastern.edu. -->
-    <section id="home" class="hero" style="background: url('img/roux-building.jpg') center 55% / cover no-repeat;">
+    <section id="home" class="hero" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-maroon) 100%);">
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <h1>NERCCS 2027</h1>
             <p class="tagline">Tenth Northeast Regional Conference on Complex Systems</p>
-            <p class="subtitle">April 21&ndash;23, 2027</p>
-            <p class="subtitle">The Roux Institute at Northeastern University, Portland, Maine</p>
-            <p class="subtitle">In person and online</p>
-            <a href="#submissions" class="button">Call for Submissions</a>
+            <p class="subtitle">More details coming soon</p>
         </div>
     </section>
 
-    <!-- ============ ORGANISED BY / HOSTED AT ============ -->
     <section class="org-band">
-        <div class="container">
-            <div class="org-band-items">
-                <div class="org-band-item">
-                    <span>Organised by</span>
-                    <a href="https://cssociety.org/" target="_blank" rel="noopener">
-                        <img src="img/chapter-logo.png" class="logo-chapter" alt="Complex Systems Society, U.S. Northeast Chapter">
-                    </a>
-                </div>
-                <div class="org-band-item">
-                    <span>Hosted at</span>
-                    <a href="https://roux.northeastern.edu/" target="_blank" rel="noopener">
-                        <img src="img/roux-logo.png" class="logo-venue" alt="The Roux Institute at Northeastern University">
-                    </a>
-                </div>
-            </div>
-        </div>
+        <span>Organised by</span>
+        <a href="https://cssociety.org/" target="_blank" rel="noopener">
+            <img src="img/chapter-logo.png" alt="Complex Systems Society, U.S. Northeast Chapter">
+        </a>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2>About NERCCS 2027</h2>
-            <p class="section-subtitle">A decade of complex systems research in the Northeast</p>
-
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>The Tenth Edition</h3>
-                    <p>NERCCS 2027 continues the Northeast Regional Conference on Complex Systems, which since 2018 has brought together complex systems researchers from the Northeast United States and beyond to share results, meet their peers, and build collaborations across disciplines.</p>
-                    <p>NERCCS places particular emphasis on the professional growth of early career faculty, postdoctoral researchers, and students, who will play a leading role in complex systems science and engineering in the coming years.</p>
-                    <p>After a decade hosted across the region, in Binghamton, Buffalo, Potsdam and Rochester, the conference comes to Portland, Maine, for the first time.</p>
-                </div>
-                <div class="about-boxes">
-                    <div class="info-box">
-                        <h4>Format</h4>
-                        <p>Fully hybrid. Every session runs in person at the Roux Institute and online via Zoom, and presenters are welcome in either mode.</p>
-                    </div>
-                    <div class="info-box">
-                        <h4>Publication</h4>
-                        <p>Authors of accepted contributions may publish full papers, free of charge, in a post-conference special issue of the <em>Northeast Journal of Complex Systems</em> (NEJCS).</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ CALL FOR SUBMISSIONS ============ -->
-    <section id="submissions" class="call-for-abstracts">
-        <div class="container">
-            <h2>Call for Submissions</h2>
-            <p class="section-subtitle">Extended abstracts, one page including one figure</p>
-
-            <div class="cfa-content">
-                <p>We invite submissions for presentations on a wide variety of complex systems research. Relevant topics include, but are not limited to:</p>
-                <ul class="topic-grid">
-                    <li>Theoretical foundations of complex systems</li>
-                    <li>Nonlinear dynamics and chaos</li>
-                    <li>Systems theory, information theory, and systems science</li>
-                    <li>Game theory, decision theory, and socio-economical applications</li>
-                    <li>Self-organization, pattern formation, and collective behavior</li>
-                    <li>Structure and dynamics of complex networks</li>
-                    <li>Sustainability and adaptability of complex systems</li>
-                    <li>Bio-inspired systems, machine learning, and evolutionary computation</li>
-                    <li>Data-driven approaches to complex systems</li>
-                    <li>Epidemiology, public health, and biomedical systems</li>
-                    <li>Applications to the humanities, art, and literature</li>
-                    <li>Historical and philosophical aspects of complex systems</li>
-                    <li>Complex systems and education</li>
-                </ul>
-                <p class="section-note">Submission instructions and formatting templates will be posted when submissions open in December 2026.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ IMPORTANT DATES ============ -->
-    <section id="dates" class="schedule">
-        <div class="container">
-            <h2>Important Dates</h2>
-            <p class="section-subtitle">All deadlines are end of day, Anywhere on Earth</p>
-
-            <div class="schedule-timeline">
-                <div class="schedule-item invited">
-                    <div class="time">Dec 11</div>
-                    <div class="content">
-                        <h4>Submissions open</h4>
-                        <p class="talk-type">2026</p>
-                    </div>
-                </div>
-                <div class="schedule-item contributed">
-                    <div class="time">Feb 26</div>
-                    <div class="content">
-                        <h4>Extended abstract deadline</h4>
-                        <p class="talk-type">2027</p>
-                    </div>
-                </div>
-                <div class="schedule-item contributed">
-                    <div class="time">Mar 15</div>
-                    <div class="content">
-                        <h4>Notification to authors, registration opens</h4>
-                        <p class="talk-type">2027</p>
-                    </div>
-                </div>
-                <div class="schedule-item break">
-                    <div class="time">Apr 9</div>
-                    <div class="content">
-                        <h4>In-person registration closes</h4>
-                        <p class="talk-type">2027</p>
-                    </div>
-                </div>
-                <div class="schedule-item break">
-                    <div class="time">Apr 16</div>
-                    <div class="content">
-                        <h4>Online registration and camera-ready close</h4>
-                        <p class="talk-type">2027</p>
-                    </div>
-                </div>
-                <div class="schedule-item closing">
-                    <div class="time">Apr 21&ndash;23</div>
-                    <div class="content">
-                        <h4>Conference</h4>
-                        <p class="talk-type">2027, Portland, Maine</p>
-                    </div>
-                </div>
-            </div>
-            <p class="schedule-note">Dates are provisional until submissions open.</p>
-        </div>
-    </section>
-
-    <!-- ============ SPEAKERS ============ -->
-    <section id="speakers" class="speakers">
-        <div class="container">
-            <h2>Keynote Speakers</h2>
-            <p class="section-subtitle">More to be announced</p>
-
-            <div class="speakers-grid">
-                <!-- Photo pending: his headshot and bio belong to Northeastern, and permission
-                     to reuse them has been requested. Swap the placeholder for
-                     <img src="img/barabasi.jpg" alt="Albert-László Barabási" class="speaker-photo">
-                     once that comes back. -->
-                <div class="speaker-card">
-                    <div class="speaker-placeholder"><i class="fa-solid fa-user"></i></div>
-                    <h4>Albert-L&aacute;szl&oacute; Barab&aacute;si</h4>
-                    <p class="speaker-role">Northeastern University</p>
-                </div>
-            </div>
-
-            <!-- ====================================================================
-                 ADDING A KEYNOTE SPEAKER
-
-                 Uncomment the block below and keep one card per confirmed speaker,
-                 deleting the spares. Four cards fit the grid neatly; three or five
-                 also look fine.
-
-                 For a speaker with a photo, replace the placeholder div with:
-                     <img src="img/surname.jpg" alt="Full Name" class="speaker-photo">
-                 Photos want to be square, about 500x500. File names are
-                 case-sensitive on GitHub Pages, and sources go in
-                 img/HEADSHOT_SOURCES.txt.
-
-            <div class="speakers-grid">
-                <div class="speaker-card">
-                    <div class="speaker-placeholder"><i class="fa-solid fa-user"></i></div>
-                    <h4>Full Name</h4>
-                    <p class="speaker-role">Affiliation</p>
-                </div>
-                <div class="speaker-card">
-                    <div class="speaker-placeholder"><i class="fa-solid fa-user"></i></div>
-                    <h4>Full Name</h4>
-                    <p class="speaker-role">Affiliation</p>
-                </div>
-                <div class="speaker-card">
-                    <div class="speaker-placeholder"><i class="fa-solid fa-user"></i></div>
-                    <h4>Full Name</h4>
-                    <p class="speaker-role">Affiliation</p>
-                </div>
-                <div class="speaker-card">
-                    <div class="speaker-placeholder"><i class="fa-solid fa-user"></i></div>
-                    <h4>Full Name</h4>
-                    <p class="speaker-role">Affiliation</p>
-                </div>
-            </div>
-
-                 ==================================================================== -->
-        </div>
-    </section>
-
-    <!-- ============ VENUE ============ -->
-    <section id="venue" class="about">
-        <div class="container">
-            <h2>Venue and Travel</h2>
-            <p class="section-subtitle">The Roux Institute at Northeastern University</p>
-
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>Portland, Maine</h3>
-                    <p>The Roux Institute is Northeastern University's graduate education and research campus in Portland, on the city's East End waterfront, home to an active community of researchers, graduate students and partner organizations in artificial intelligence, data science and the life sciences.</p>
-                    <p>Keynotes and plenary sessions take place in the Amphitheater on the first floor. Parallel sessions run in Kettle Cove 204 and Eastern Egg Rock 203 on the second floor, with the 201 Lounge between them for breaks and posters.</p>
-                    <p>Portland is served by the Portland International Jetport, about 15 minutes from the venue, and is roughly a two-hour drive or bus ride from Boston.</p>
-                </div>
-                <div class="about-boxes">
-                    <div class="info-box">
-                        <h4>Address</h4>
-                        <p>The Roux Institute at Northeastern University<br>100 Fore Street<br>Portland, ME 04101</p>
-                    </div>
-                    <div class="info-box">
-                        <h4>Accommodation</h4>
-                        <p>Hotel information and any negotiated rates will be posted here before registration opens.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="speakers-grid" style="margin-top:40px;">
-                <div class="speaker-card">
-                    <img src="img/amphitheater.jpg" alt="The Amphitheater at the Roux Institute" class="speaker-photo">
-                    <h4>Amphitheater</h4>
-                    <p class="speaker-role">First floor. Keynotes and plenary sessions.</p>
-                </div>
-                <div class="speaker-card">
-                    <img src="img/kettle-cove.jpg" alt="Kettle Cove 204" class="speaker-photo">
-                    <h4>Kettle Cove 204</h4>
-                    <p class="speaker-role">Second floor. Parallel sessions.</p>
-                </div>
-                <div class="speaker-card">
-                    <img src="img/eastern-egg-rock.jpg" alt="Eastern Egg Rock 203" class="speaker-photo">
-                    <h4>Eastern Egg Rock 203</h4>
-                    <p class="speaker-role">Second floor. Parallel sessions.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ REGISTRATION ============ -->
-    <section id="registration" class="call-for-abstracts">
-        <div class="container">
-            <h2>Registration</h2>
-            <p class="section-subtitle">Opening March 15, 2027</p>
-            <div class="cfa-content">
-                <p>NERCCS keeps registration fees deliberately low so that the conference stays accessible to students and early career researchers. Rates for 2027 will be posted here when registration opens.</p>
-                <p class="section-note">For reference, NERCCS 2026 charged $33 for students and postdocs, $62 for academics, $100 for industry participants, and $15 for online attendance.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ ORGANIZERS ============ -->
-    <section id="organizers" class="speakers">
-        <div class="container">
-            <h2>Organizers</h2>
-            <p class="section-subtitle">Complex Systems Society, U.S. Northeast Chapter</p>
-
-            <!-- A plain role-grouped list, as NERCCS 2026 and 2025 both used. The speakers are
-                 the protagonists of a conference, so photo cards are reserved for them; giving
-                 the committee that prominence inverts the hierarchy. The headshots are still in
-                 img/ with their sources in HEADSHOT_SOURCES.txt, should they be wanted again. -->
-            <dl class="committee">
-                <div>
-                    <dt>General Chair and Program Chair</dt>
-                    <dd>Irene Ferri</dd>
-                </div>
-                <div>
-                    <dt>Logistics Chairs</dt>
-                    <dd>
-                        Amanda Perofsky (Network Science Institute, Northeastern University)<br>
-                        Mariah Boudreau (Roux Institute, Northeastern University)
-                    </dd>
-                </div>
-                <div>
-                    <dt>Communications</dt>
-                    <dd>Amahury J. L&oacute;pez D&iacute;az (Binghamton University, SUNY)</dd>
-                </div>
-                <div>
-                    <dt>Web</dt>
-                    <dd>Aviral Chawla (University of Vermont)</dd>
-                </div>
-            </dl>
-        </div>
-    </section>
-
-    <!-- ============ SPONSORS ============ -->
-    <section id="sponsors" class="about">
-        <div class="container">
-            <h2>Sponsors</h2>
-            <p class="section-subtitle">Supporting a decade of complex systems research in the Northeast</p>
-            <div class="abstract">
-                <h3>Partner with NERCCS 2027</h3>
-                <p>Sponsorship keeps registration affordable, brings keynote speakers to Portland, and funds student travel scholarships and presentation awards. Partnership levels run from $250 to $1,500, alongside targeted opportunities including keynote lectures, the tenth anniversary reception, coffee breaks, student scholarships and presentation awards.</p>
-                <p>To request the partnership prospectus, please write to <a href="mailto:cssusne@gmail.com">cssusne@gmail.com</a>.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
     <section id="contact" class="contact">
         <div class="container">
             <h2>Contact</h2>
             <div class="contact-content">
                 <div class="contact-box">
                     <h3>Get in touch</h3>
-                    <h4>General enquiries and sponsorship</h4>
                     <p><a href="mailto:cssusne@gmail.com">cssusne@gmail.com</a></p>
                     <h4>Organized by</h4>
                     <p>The U.S. Northeast Chapter of the Complex Systems Society</p>
@@ -460,7 +71,6 @@
     <footer class="footer">
         <div class="container">
             <p>NERCCS 2027 &middot; Tenth Northeast Regional Conference on Complex Systems</p>
-            <p>April 21&ndash;23, 2027 &middot; Portland, Maine</p>
         </div>
     </footer>
 
